@@ -1,0 +1,197 @@
+/* Layout & Base Styles */
+.nav-container {
+  border-bottom: 1px solid #0f172a; /* border-slate-900 */
+  background-color: rgba(33, 74, 124, 0.8); /* bg-slate-950/80 */
+  backdrop-filter: blur(8px); /* backdrop-blur */
+  -webkit-backdrop-filter: blur(8px);
+  position: sticky; /* sticky */
+  top: 0; /* top-0 */
+  z-index: 50; /* z-50 */
+}
+
+.nav-wrapper {
+  max-width: 80rem; /* max-w-7xl */
+  margin-left: auto; /* mx-auto */
+  margin-right: auto;
+  padding-left: 1rem; /* px-4 */
+  padding-right: 1rem;
+  height: 5rem; /* h-20 */
+  display: flex; /* flex */
+  align-items: center; /* items-center */
+  justify-content: space-between; /* justify-between */
+}
+
+@media (min-width: 640px) {
+  .nav-wrapper {
+    padding-left: 1.5rem; /* sm:px-6 */
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav-wrapper {
+    padding-left: 2rem; /* lg:px-8 */
+    padding-right: 2rem;
+  }
+}
+
+/* Logo Section */
+.logo-container {
+  display: flex; /* flex */
+  align-items: center; /* items-center */
+  gap: 0.75rem; /* space-x-3 */
+}
+
+.logo-icon-box {
+  padding: 0.5rem; /* p-2 */
+  background-color: rgba(37, 99, 235, 0.1); /* bg-blue-600/10 */
+  border: 1px solid rgba(59, 130, 246, 0.3); /* border-blue-500/30 */
+  border-radius: 0.75rem; /* rounded-xl */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-title {
+  font-size: 1.25rem; /* text-xl */
+  font-weight: 900; /* font-black */
+  letter-spacing: -0.025em; /* tracking-tight */
+  text-transform: uppercase; /* uppercase */
+  color: #4ed550; /* text-white */
+  display: block; /* block */
+}
+
+.logo-subtitle {
+  font-size: 10px; /* text-[10px] */
+  color: #dfb127; /* text-slate-500 */
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; /* font-mono */
+  letter-spacing: 0.05em; /* tracking-wider */
+  display: block; /* block */
+  margin-top: -0.25rem; /* -mt-1 */
+}
+
+/* Desktop Navigation Links */
+.desktop-menu {
+  display: none; /* hidden */
+}
+
+@media (min-width: 768px) {
+  .desktop-menu {
+    display: flex; /* md:flex */
+    align-items: center; /* items-center */
+    gap: 2rem; /* space-x-8 */
+    font-size: 0.875rem; /* text-sm */
+    font-weight: 500; /* font-medium */
+  }
+}
+
+.nav-link {
+  color: #0accf8; /* text-slate-400 */
+  text-decoration: none;
+  transition: color 0.2s ease; /* transition */
+}
+
+.nav-link:hover {
+  color: #2f20b3; /* hover:text-blue-400 */
+}
+
+.btn-cta {
+  background-color: #2563eb; /* bg-blue-600 */
+  color: #f0ebeb; /* text-white */
+  padding: 0.5rem 1rem; /* px-4 py-2 */
+  border-radius: 0.5rem; /* rounded-lg */
+  text-decoration: none;
+  transition: background-color 0.2s ease; /* transition */
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.1), 0 2px 4px -1px rgba(37, 99, 235, 0.1); /* shadow-md shadow-blue-600/10 */
+}
+
+.btn-cta:hover {
+  background-color: #3b82f6; /* hover:bg-blue-500 */
+}
+
+/* Mobile Toggler Button */
+.mobile-toggle-btn {
+  display: block;
+  padding: 0.5rem; /* p-2 */
+  color: #94a3b8; /* text-slate-400 */
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.mobile-toggle-btn:hover {
+  color: #ffffff; /* hover:text-white */
+}
+
+@media (min-width: 768px) {
+  .mobile-toggle-btn {
+    display: none; /* md:hidden */
+  }
+}
+
+/* Mobile Dropdown Menu */
+.mobile-menu-dropdown {
+  border-bottom: 1px solid #0f172a; /* border-b border-slate-900 */
+  background-color: #020617; /* bg-slate-950 */
+  padding-left: 1rem; /* px-4 */
+  padding-right: 1rem;
+  padding-top: 0.5rem; /* pt-2 */
+  padding-bottom: 1.5rem; /* pb-6 */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* space-y-4 alternative */
+}
+
+@media (min-width: 768px) {
+  .mobile-menu-dropdown {
+    display: none; /* md:hidden */
+  }
+}
+
+.mobile-link {
+  display: block; /* block */
+  color: #eef0f3; /* text-slate-400 */
+  padding-top: 0.5rem; /* py-2 */
+  padding-bottom: 0.5rem;
+  text-decoration: none;
+}
+
+.mobile-btn-cta {
+  display: block; /* block */
+  background-color: #2563eb; /* bg-blue-600 */
+  text-align: center; /* text-center */
+  color: #ffffff; /* text-white */
+  padding-top: 0.625rem; /* py-2.5 */
+  padding-bottom: 0.625rem;
+  border-radius: 0.5rem; /* rounded-lg */
+  text-decoration: none;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-logo-img {
+  height: 42px; /* Perfectly scales the monogram next to the text titles */
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.15));
+  transition: transform 0.3s ease;
+}
+
+.header-logo-img:hover {
+  transform: scale(1.05) rotate(2deg);
+}
+
+.logo-text-group {
+  display: flex;
+  flex-direction: column;
+}

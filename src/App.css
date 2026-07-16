@@ -1,9 +1,64 @@
+/* ==========================================================================
+   Tailwind Framework Initialization (v4 Syntax)
+   ========================================================================== */
+@import "tailwindcss";
+
+/* ==========================================================================
+   Global Application Overrides & Structural Layout
+   ========================================================================== */
+
+/* Structural Layout Rules */
 .App {
-  text-align: center;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff; /* Ensures global canvas safety */
 }
 
+/* Header/Navigation Component Container */
+.App-header {
+  background-color: #e9e6e6; /* Flipped from bright teal to pure light mode white */
+  min-height: 4.5rem; /* Clean, modern layout constraint instead of 100vh */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8f0; /* Crisp slate-200 boundary line */
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .App-header {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .App-header {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Light Mode Navigation Link States */
+.App-link {
+  color: #2563eb; /* Clean vibrant blue accent link */
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.App-link:hover {
+  color: #1d4ed8; /* Darker blue interact hover state */
+}
+
+/* Retaining legacy logo configuration specs in case of assets rendering */
 .App-logo {
-  height: 40vmin;
+  height: 2.5rem; /* Resized down to fit nicely inside an active modern header layout */
   pointer-events: none;
 }
 
@@ -11,21 +66,6 @@
   .App-logo {
     animation: App-logo-spin infinite 20s linear;
   }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
 }
 
 @keyframes App-logo-spin {

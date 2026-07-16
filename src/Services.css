@@ -1,0 +1,229 @@
+.services-page-wrapper {
+  background-color: #020617;
+  color: #f8fafc;
+  min-height: 100vh;
+  padding-top: 5rem;
+  position: relative;
+}
+
+.services-page-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.services-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.services-header-box {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.services-title {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.services-subtitle {
+  color: #94a3b8;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* --- Service Cards Grid --- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.service-card {
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 2.5rem;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(34, 211, 238, 0.25);
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.05);
+}
+
+.service-icon-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: background-color 0.3s;
+}
+
+.service-card:hover .service-icon-box {
+  background: rgba(34, 211, 238, 0.08);
+  border-color: rgba(34, 211, 238, 0.2);
+}
+
+.service-icon-svg {
+  width: 24px;
+  height: 24px;
+}
+
+.service-card-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  color: #cbd5e1;
+}
+
+.service-item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.service-list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.service-bullet-dot {
+  width: 5px;
+  height: 5px;
+  background-color: #22d3ee;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* --- Strategic Objectives & Value Proposition --- */
+.objectives-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 2rem 8rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: flex-start;
+}
+
+.objectives-left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.objectives-heading {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.objectives-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.objective-item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.objective-check-icon {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.objective-text {
+  color: #94a3b8;
+  line-height: 1.5;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+/* Value Proposition Card */
+.value-prop-card {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.03) 0%, rgba(15, 23, 42, 0.3) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.1);
+  border-radius: 16px;
+  padding: 3rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.value-prop-heading {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  color: #22d3ee;
+}
+
+.value-prop-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.value-prop-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.value-prop-label {
+  font-weight: 700;
+  color: #cbd5e1;
+  font-size: 1.05rem;
+}
+
+.value-prop-sub {
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 968px) {
+  .objectives-section {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  .value-prop-card {
+    padding: 2rem;
+  }
+}
