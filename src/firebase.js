@@ -1,8 +1,16 @@
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-import { getFirestore } from "firebase/firestore";
-import { getAuth } from "firebase/auth"; // 1. Import Auth
+/**
+ * Firebase Configuration & Service Initialization
+ * Project: AnsoTech Web Application
+ */
 
+import { initializeApp } from "firebase/app";
+import { getAnalytics, isSupported } from "firebase/analytics";
+import { getFirestore } from "firebase/firestore";
+import { getAuth } from "firebase/auth";
+
+// -----------------------------------------------------------------------------
+// 1. Firebase Application Credentials
+// -----------------------------------------------------------------------------
 const firebaseConfig = {
   apiKey: "AIzaSyDOyh0UpnNpxGQdMesOEbUwZU5sNKl_0q8",
   authDomain: "nexora-1984e.firebaseapp.com",
@@ -13,14 +21,34 @@ const firebaseConfig = {
   measurementId: "G-Y4D1W8842Z"
 };
 
-// Initialize Firebase
+// -----------------------------------------------------------------------------
+// 2. Initialize Core Firebase App Instance
+// -----------------------------------------------------------------------------
 const app = initializeApp(firebaseConfig);
 
+// -----------------------------------------------------------------------------
+// 3. Initialize Analytics Safely (Client-side / SSR Guard)
+// Safely checks if execution is running in the browser and if Analytics is supported.
+// -----------------------------------------------------------------------------
 if (typeof window !== "undefined") {
-  getAnalytics(app);
+  isSupported().then((supported) => {
+    if (supported) {
+      getAnalytics(app);
+    }
+  }).catch((err) => {
+    console.warn("Firebase Analytics initialization warning: ", err);
+  });
 }
 
-// Initialize and export services
+// -----------------------------------------------------------------------------
+// 4. Initialize Database & Authentication Services
+// -----------------------------------------------------------------------------
+
+/** Firestore Database instance for direct contact messages & comment moderation */
 export const db = getFirestore(app);
-export const auth = getAuth(app); // 2. Initialize Auth
+
+/** Firebase Authentication instance for Admin login and security controls */
+export const auth = getAuth(app);
+
+// Export primary Firebase app instance as default
 export default app;

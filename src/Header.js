@@ -16,7 +16,7 @@ const Header = () => {
             <img src={logo} alt="Nexora Tech Logo" className="header-logo-img" />
           </div>
           <div className="logo-text-group">
-            <span className="logo-title">NEXORA TECH</span>
+            <span className="logo-title">ANSO TECH</span>
             <span className="logo-subtitle">SMARTER DIGITAL FUTURE</span>
           </div>
         </div>

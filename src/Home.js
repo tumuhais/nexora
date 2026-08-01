@@ -37,6 +37,28 @@ const AnimatedCounter = ({ target, duration = 1500, suffix = "" }) => {
 };
 
 const Home = () => {
+  // State for interactive FAQ Section
+  const [openFaq, setOpenFaq] = useState(null);
+
+  const toggleFaq = (index) => {
+    setOpenFaq(openFaq === index ? null : index);
+  };
+
+  const faqs = [
+    {
+      question: "How does AnsoTech ensure enterprise-grade network security?",
+      answer: "We implement Zero-Trust Network Access (ZTNA), end-to-end AES-256 encryption, continuous threat monitoring with automated incident mitigation, and regular penetration testing."
+    },
+    {
+      question: "Can AnsoTech help migrate our legacy systems to the Cloud?",
+      answer: "Yes, our cloud engineering teams specialize in seamless refactoring and re-platforming using AWS, Azure, and Google Cloud, ensuring zero downtime during migration."
+    },
+    {
+      question: "What SLA response times does AnsoTech guarantee?",
+      answer: "We offer round-the-clock 24/7/365 managed support with sub-15-minute response guarantees for critical infrastructure threats."
+    }
+  ];
+
   return (
     <div className="home-page-wrapper">
       
@@ -56,7 +78,7 @@ const Home = () => {
             </h1>
             
             <p className="home-description">
-              Bespoke software development, resilient networking infrastructures, and advanced cybersecurity designed to solve high-stakes enterprise challenges.
+              AnsoTech provides bespoke software development, resilient networking infrastructures, and advanced cybersecurity designed to solve high-stakes enterprise challenges.
             </p>
             
             <div className="home-cta-group">
@@ -109,8 +131,8 @@ const Home = () => {
                 </div>
                 <pre className="terminal-code">
                   <code>
-{`// System Initialization
-const system = new NexoraEngine();
+{`// AnsoTech Core Initialization
+const system = new AnsoEngine();
 await system.deployInfrastructure({
   security: "AES-256-GCM",
   scaling: "Auto-Kubernetes",
@@ -131,7 +153,7 @@ await system.deployInfrastructure({
           <div className="section-header">
             <span className="section-subtitle">What We Excel At</span>
             <h2 className="section-title">Engineered for Performance & Security</h2>
-            <p className="section-desc">We build enterprise-grade foundations that empower your business to scale dynamically without compromising on security.</p>
+            <p className="section-desc">At AnsoTech, we build enterprise-grade foundations that empower your business to scale dynamically without compromising on security.</p>
           </div>
 
           <div className="features-grid">
@@ -176,7 +198,33 @@ await system.deployInfrastructure({
         </div>
       </section>
 
-      {/* 3. PERFORMANCE STATS SECTION (ANIMATED) */}
+      {/* 3. NEW SECTION: EXTENDED SOLUTIONS SHOWCASE */}
+      <section className="solutions-section">
+        <div className="section-container">
+          <div className="section-header">
+            <span className="section-subtitle">Enterprise Scale</span>
+            <h2 className="section-title">End-to-End Solutions by AnsoTech</h2>
+            <p className="section-desc">From legacy modernization to real-time telemetry, we power complex technical infrastructures.</p>
+          </div>
+
+          <div className="solutions-grid">
+            <div className="solution-card">
+              <h3>Cloud & DevOps Engineering</h3>
+              <p>Automated CI/CD pipelines, IaC deployment via Terraform, and multi-region microservice clusters built on AWS and Azure.</p>
+            </div>
+            <div className="solution-card">
+              <h3>24/7 Managed IT Support</h3>
+              <p>Proactive NOC monitoring, automated alert triage, and direct intervention to resolve infrastructure anomalies before outages occur.</p>
+            </div>
+            <div className="solution-card">
+              <h3>AI & Data Pipelines</h3>
+              <p>High-throughput data streaming pipelines and ML inference integration built to turn operational datasets into actionable intelligence.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. PERFORMANCE STATS SECTION (ANIMATED) */}
       <section className="stats-section">
         <div className="section-container">
           <div className="stats-grid">
@@ -200,11 +248,68 @@ await system.deployInfrastructure({
         </div>
       </section>
 
-      {/* 4. WORK WITH US CTA */}
+      {/* 5. NEW SECTION: CLIENT IMPACT & TESTIMONIALS */}
+      <section className="testimonials-section">
+        <div className="section-container">
+          <div className="section-header">
+            <span className="section-subtitle">Client Success</span>
+            <h2 className="section-title">Trusted by Tech Leaders</h2>
+          </div>
+
+          <div className="testimonials-grid">
+            <div className="testimonial-card">
+              <p className="quote">"AnsoTech completely transformed our microservices architecture. Our system uptime hit 99.99% within the first month of deployment."</p>
+              <div className="author-info">
+                <strong>Alex Turner</strong>
+                <span>CTO, FinTech Global</span>
+              </div>
+            </div>
+            <div className="testimonial-card">
+              <p className="quote">"The network resiliency and cybersecurity protocols designed by AnsoTech gave us complete confidence during our rapid scale-up."</p>
+              <div className="author-info">
+                <strong>Sarah Jenkins</strong>
+                <span>VP of Infrastructure, CloudScale Inc.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. NEW SECTION: FAQ ACCORDION */}
+      <section className="faq-section">
+        <div className="section-container">
+          <div className="section-header">
+            <span className="section-subtitle">Got Questions?</span>
+            <h2 className="section-title">Frequently Asked Questions</h2>
+          </div>
+
+          <div className="faq-wrapper">
+            {faqs.map((faq, index) => (
+              <div 
+                key={index} 
+                className={`faq-item ${openFaq === index ? 'active' : ''}`}
+                onClick={() => toggleFaq(index)}
+              >
+                <div className="faq-question">
+                  <h3>{faq.question}</h3>
+                  <span className="faq-icon">{openFaq === index ? '−' : '+'}</span>
+                </div>
+                {openFaq === index && (
+                  <div className="faq-answer">
+                    <p>{faq.answer}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. WORK WITH US CTA */}
       <section className="action-banner">
         <div className="banner-container">
           <div className="banner-content">
-            <h2>Ready to Transform Your IT Infrastructure?</h2>
+            <h2>Ready to Transform Your IT Infrastructure with AnsoTech?</h2>
             <p>Get in touch with our solutions engineering team today for a comprehensive architectural assessment.</p>
           </div>
           <Link to="/contact" className="banner-btn">
